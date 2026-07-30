@@ -1,0 +1,633 @@
+{
+  "contractName": "AnonymousRPS",
+  "constructorInputs": [
+    {
+      "name": "creatorPkh",
+      "type": "bytes20"
+    },
+    {
+      "name": "creatorCommitment",
+      "type": "bytes32"
+    },
+    {
+      "name": "stake",
+      "type": "int"
+    },
+    {
+      "name": "acceptTimeout",
+      "type": "int"
+    },
+    {
+      "name": "revealTimeout",
+      "type": "int"
+    }
+  ],
+  "abi": [
+    {
+      "name": "accept",
+      "inputs": [
+        {
+          "name": "challengerPk",
+          "type": "pubkey"
+        },
+        {
+          "name": "challengerSig",
+          "type": "sig"
+        },
+        {
+          "name": "challengerCommitment",
+          "type": "bytes32"
+        }
+      ]
+    },
+    {
+      "name": "revealCreator",
+      "inputs": [
+        {
+          "name": "creatorPk",
+          "type": "pubkey"
+        },
+        {
+          "name": "creatorSig",
+          "type": "sig"
+        },
+        {
+          "name": "creatorMove",
+          "type": "bytes1"
+        },
+        {
+          "name": "creatorSalt",
+          "type": "bytes32"
+        }
+      ]
+    },
+    {
+      "name": "revealChallenger",
+      "inputs": [
+        {
+          "name": "challengerPk",
+          "type": "pubkey"
+        },
+        {
+          "name": "challengerSig",
+          "type": "sig"
+        },
+        {
+          "name": "challengerMove",
+          "type": "bytes1"
+        },
+        {
+          "name": "challengerSalt",
+          "type": "bytes32"
+        },
+        {
+          "name": "challengerCommitment",
+          "type": "bytes32"
+        }
+      ]
+    },
+    {
+      "name": "cancelOpen",
+      "inputs": [
+        {
+          "name": "creatorPk",
+          "type": "pubkey"
+        },
+        {
+          "name": "creatorSig",
+          "type": "sig"
+        }
+      ]
+    },
+    {
+      "name": "claimIfCreatorSilent",
+      "inputs": [
+        {
+          "name": "challengerPk",
+          "type": "pubkey"
+        },
+        {
+          "name": "challengerSig",
+          "type": "sig"
+        },
+        {
+          "name": "challengerCommitment",
+          "type": "bytes32"
+        }
+      ]
+    },
+    {
+      "name": "claimIfChallengerSilent",
+      "inputs": [
+        {
+          "name": "creatorPk",
+          "type": "pubkey"
+        },
+        {
+          "name": "creatorSig",
+          "type": "sig"
+        }
+      ]
+    }
+  ],
+  "bytecode": "OP_5 OP_PICK OP_0 OP_NUMEQUAL OP_IF OP_8 OP_ROLL OP_SIZE 20 OP_EQUALVERIFY OP_INPUTINDEX OP_4 OP_PICK e803 OP_GREATERTHANOREQUAL OP_VERIFY OP_DUP OP_UTXOVALUE OP_5 OP_PICK OP_NUMEQUALVERIFY OP_DUP OP_UTXOTOKENCATEGORY OP_DUP OP_SIZE OP_NIP 21 OP_NUMEQUALVERIFY OP_DUP 21 OP_SPLIT OP_DROP 20 OP_SPLIT OP_NIP OP_1 OP_EQUALVERIFY OP_OVER OP_UTXOTOKENAMOUNT OP_0 OP_NUMEQUALVERIFY OP_OVER OP_UTXOTOKENCOMMITMENT 00 OP_EQUALVERIFY OP_10 OP_ROLL OP_10 OP_PICK OP_CHECKSIGVERIFY OP_9 OP_ROLL OP_HASH160 OP_DUP OP_5 OP_ROLL OP_EQUAL OP_NOT OP_VERIFY OP_3 OP_ROLL OP_CAT OP_SHA256 OP_0 OP_OUTPUTBYTECODE OP_3 OP_ROLL OP_UTXOBYTECODE OP_EQUALVERIFY OP_0 OP_OUTPUTVALUE OP_4 OP_ROLL OP_2 OP_MUL OP_NUMEQUALVERIFY OP_0 OP_OUTPUTTOKENCATEGORY OP_ROT OP_EQUALVERIFY OP_0 OP_OUTPUTTOKENAMOUNT OP_0 OP_NUMEQUALVERIFY OP_0 OP_OUTPUTTOKENCOMMITMENT OP_1 OP_ROT OP_CAT OP_EQUALVERIFY OP_2DROP OP_2DROP OP_1 OP_ELSE OP_5 OP_PICK OP_1 OP_NUMEQUAL OP_IF OP_8 OP_ROLL OP_SIZE OP_1 OP_EQUALVERIFY OP_9 OP_ROLL OP_SIZE 20 OP_EQUALVERIFY OP_INPUTINDEX OP_DUP OP_UTXOVALUE OP_6 OP_PICK OP_2 OP_MUL OP_NUMEQUALVERIFY OP_DUP OP_UTXOTOKENCATEGORY OP_DUP OP_SIZE OP_NIP 21 OP_NUMEQUALVERIFY OP_DUP 21 OP_SPLIT OP_DROP 20 OP_SPLIT OP_NIP OP_1 OP_EQUALVERIFY OP_OVER OP_UTXOTOKENAMOUNT OP_0 OP_NUMEQUALVERIFY OP_OVER OP_UTXOTOKENCOMMITMENT OP_DUP OP_SIZE OP_NIP 21 OP_NUMEQUALVERIFY OP_DUP OP_1 OP_SPLIT OP_DROP OP_1 OP_EQUALVERIFY 21 OP_SPLIT OP_DROP OP_1 OP_SPLIT OP_NIP OP_11 OP_PICK OP_HASH160 OP_6 OP_ROLL OP_EQUALVERIFY OP_11 OP_ROLL OP_11 OP_ROLL OP_CHECKSIGVERIFY OP_4 OP_PICK 00 OP_EQUAL OP_5 OP_PICK OP_1 OP_EQUAL OP_BOOLOR OP_5 OP_PICK OP_2 OP_EQUAL OP_BOOLOR OP_VERIFY OP_4 OP_PICK OP_4 OP_ROLL OP_CAT OP_SHA256 OP_5 OP_ROLL OP_EQUALVERIFY OP_0 OP_OUTPUTBYTECODE OP_3 OP_ROLL OP_UTXOBYTECODE OP_EQUALVERIFY OP_0 OP_OUTPUTVALUE OP_4 OP_ROLL OP_2 OP_MUL OP_NUMEQUALVERIFY OP_0 OP_OUTPUTTOKENCATEGORY OP_ROT OP_EQUALVERIFY OP_0 OP_OUTPUTTOKENAMOUNT OP_0 OP_NUMEQUALVERIFY OP_0 OP_OUTPUTTOKENCOMMITMENT OP_2 OP_ROT OP_CAT OP_ROT OP_CAT OP_EQUAL OP_NIP OP_NIP OP_NIP OP_ELSE OP_5 OP_PICK OP_2 OP_NUMEQUAL OP_IF OP_8 OP_ROLL OP_SIZE OP_1 OP_EQUALVERIFY OP_9 OP_ROLL OP_SIZE 20 OP_EQUALVERIFY OP_10 OP_ROLL OP_SIZE 20 OP_EQUALVERIFY OP_INPUTINDEX OP_DUP OP_UTXOVALUE OP_7 OP_PICK OP_2 OP_MUL OP_NUMEQUALVERIFY OP_DUP OP_UTXOTOKENCATEGORY OP_DUP OP_SIZE OP_NIP 21 OP_NUMEQUALVERIFY OP_DUP 21 OP_SPLIT OP_DROP 20 OP_SPLIT OP_NIP OP_1 OP_EQUALVERIFY OP_OVER OP_UTXOTOKENAMOUNT OP_0 OP_NUMEQUALVERIFY OP_SWAP OP_UTXOTOKENCOMMITMENT OP_DUP OP_SIZE OP_NIP 22 OP_NUMEQUALVERIFY OP_DUP OP_1 OP_SPLIT OP_DROP OP_2 OP_EQUALVERIFY OP_DUP 21 OP_SPLIT OP_DROP OP_1 OP_SPLIT OP_NIP OP_SWAP 22 OP_SPLIT OP_DROP 21 OP_SPLIT OP_NIP OP_13 OP_ROLL OP_13 OP_PICK OP_CHECKSIGVERIFY OP_12 OP_ROLL OP_HASH160 OP_DUP OP_5 OP_PICK OP_CAT OP_SHA256 OP_3 OP_ROLL OP_EQUALVERIFY OP_5 OP_PICK 00 OP_EQUAL OP_6 OP_PICK OP_1 OP_EQUAL OP_BOOLOR OP_6 OP_PICK OP_2 OP_EQUAL OP_BOOLOR OP_VERIFY OP_5 OP_PICK OP_5 OP_ROLL OP_CAT OP_SHA256 OP_4 OP_ROLL OP_EQUALVERIFY OP_OVER OP_4 OP_PICK OP_EQUAL OP_2 OP_PICK 00 OP_EQUAL OP_5 OP_PICK OP_2 OP_EQUAL OP_BOOLAND OP_3 OP_PICK OP_1 OP_EQUAL OP_6 OP_PICK 00 OP_EQUAL OP_BOOLAND OP_BOOLOR OP_3 OP_PICK OP_2 OP_EQUAL OP_6 OP_PICK OP_1 OP_EQUAL OP_BOOLAND OP_BOOLOR 76a914 OP_7 OP_ROLL OP_CAT 88ac OP_CAT 76a914 OP_4 OP_ROLL OP_CAT 88ac OP_CAT OP_5 OP_ROLL 20 OP_SPLIT OP_DROP OP_3 OP_6 OP_ROLL OP_CAT OP_6 OP_ROLL OP_CAT OP_5 OP_ROLL OP_IF OP_0 OP_OUTPUTBYTECODE OP_4 OP_PICK OP_EQUALVERIFY OP_0 OP_OUTPUTVALUE OP_7 OP_PICK OP_NUMEQUALVERIFY OP_0 OP_OUTPUTTOKENCATEGORY OP_2 OP_PICK OP_EQUALVERIFY OP_0 OP_OUTPUTTOKENAMOUNT OP_0 OP_NUMEQUALVERIFY OP_0 OP_OUTPUTTOKENCOMMITMENT OP_OVER OP_EQUALVERIFY OP_1 OP_OUTPUTBYTECODE OP_3 OP_PICK OP_EQUALVERIFY OP_1 OP_OUTPUTVALUE OP_7 OP_PICK OP_NUMEQUALVERIFY OP_ELSE OP_4 OP_PICK OP_IF OP_0 OP_OUTPUTBYTECODE OP_4 OP_PICK OP_EQUALVERIFY OP_0 OP_OUTPUTVALUE OP_7 OP_PICK OP_2 OP_MUL OP_NUMEQUALVERIFY OP_0 OP_OUTPUTTOKENCATEGORY OP_2 OP_PICK OP_EQUALVERIFY OP_0 OP_OUTPUTTOKENAMOUNT OP_0 OP_NUMEQUALVERIFY OP_0 OP_OUTPUTTOKENCOMMITMENT OP_OVER OP_EQUALVERIFY OP_ELSE OP_0 OP_OUTPUTBYTECODE OP_3 OP_PICK OP_EQUALVERIFY OP_0 OP_OUTPUTVALUE OP_7 OP_PICK OP_2 OP_MUL OP_NUMEQUALVERIFY OP_0 OP_OUTPUTTOKENCATEGORY OP_2 OP_PICK OP_EQUALVERIFY OP_0 OP_OUTPUTTOKENAMOUNT OP_0 OP_NUMEQUALVERIFY OP_0 OP_OUTPUTTOKENCOMMITMENT OP_OVER OP_EQUALVERIFY OP_ENDIF OP_ENDIF OP_2DROP OP_2DROP OP_2DROP OP_2DROP OP_2DROP OP_1 OP_ELSE OP_5 OP_PICK OP_3 OP_NUMEQUAL OP_IF OP_INPUTINDEX OP_DUP OP_UTXOVALUE OP_4 OP_PICK OP_NUMEQUALVERIFY OP_DUP OP_UTXOTOKENCATEGORY OP_DUP OP_SIZE OP_NIP 21 OP_NUMEQUALVERIFY OP_DUP 21 OP_SPLIT OP_DROP 20 OP_SPLIT OP_NIP OP_1 OP_EQUALVERIFY OP_OVER OP_UTXOTOKENAMOUNT OP_0 OP_NUMEQUALVERIFY OP_SWAP OP_UTXOTOKENCOMMITMENT 00 OP_EQUALVERIFY OP_4 OP_ROLL OP_CHECKSEQUENCEVERIFY OP_DROP OP_6 OP_PICK OP_HASH160 OP_2 OP_PICK OP_EQUALVERIFY OP_7 OP_ROLL OP_7 OP_ROLL OP_CHECKSIGVERIFY 76a914 OP_ROT OP_CAT 88ac OP_CAT OP_SWAP 20 OP_SPLIT OP_DROP OP_0 OP_OUTPUTBYTECODE OP_ROT OP_EQUALVERIFY OP_0 OP_OUTPUTVALUE OP_3 OP_ROLL OP_NUMEQUALVERIFY OP_0 OP_OUTPUTTOKENCATEGORY OP_EQUALVERIFY OP_0 OP_OUTPUTTOKENAMOUNT OP_0 OP_NUMEQUALVERIFY OP_0 OP_OUTPUTTOKENCOMMITMENT OP_4 OP_EQUAL OP_NIP OP_NIP OP_NIP OP_ELSE OP_5 OP_PICK OP_4 OP_NUMEQUAL OP_IF OP_8 OP_ROLL OP_SIZE 20 OP_EQUALVERIFY OP_INPUTINDEX OP_DUP OP_UTXOVALUE OP_5 OP_PICK OP_2 OP_MUL OP_NUMEQUALVERIFY OP_DUP OP_UTXOTOKENCATEGORY OP_DUP OP_SIZE OP_NIP 21 OP_NUMEQUALVERIFY OP_DUP 21 OP_SPLIT OP_DROP 20 OP_SPLIT OP_NIP OP_1 OP_EQUALVERIFY OP_OVER OP_UTXOTOKENAMOUNT OP_0 OP_NUMEQUALVERIFY OP_SWAP OP_UTXOTOKENCOMMITMENT OP_DUP OP_SIZE OP_NIP 21 OP_NUMEQUALVERIFY OP_DUP OP_1 OP_SPLIT OP_DROP OP_1 OP_EQUALVERIFY 21 OP_SPLIT OP_DROP OP_1 OP_SPLIT OP_NIP OP_7 OP_ROLL OP_CHECKSEQUENCEVERIFY OP_DROP OP_9 OP_ROLL OP_9 OP_PICK OP_CHECKSIGVERIFY OP_8 OP_ROLL OP_HASH160 OP_DUP OP_4 OP_ROLL OP_CAT OP_SHA256 OP_ROT OP_EQUALVERIFY 76a914 OP_SWAP OP_CAT 88ac OP_CAT OP_SWAP 20 OP_SPLIT OP_DROP OP_0 OP_OUTPUTBYTECODE OP_ROT OP_EQUALVERIFY OP_0 OP_OUTPUTVALUE OP_4 OP_ROLL OP_2 OP_MUL OP_NUMEQUALVERIFY OP_0 OP_OUTPUTTOKENCATEGORY OP_EQUALVERIFY OP_0 OP_OUTPUTTOKENAMOUNT OP_0 OP_NUMEQUALVERIFY OP_0 OP_OUTPUTTOKENCOMMITMENT OP_5 OP_EQUALVERIFY OP_2DROP OP_2DROP OP_1 OP_ELSE OP_5 OP_ROLL OP_5 OP_NUMEQUALVERIFY OP_INPUTINDEX OP_DUP OP_UTXOVALUE OP_4 OP_PICK OP_2 OP_MUL OP_NUMEQUALVERIFY OP_DUP OP_UTXOTOKENCATEGORY OP_DUP OP_SIZE OP_NIP 21 OP_NUMEQUALVERIFY OP_DUP 21 OP_SPLIT OP_DROP 20 OP_SPLIT OP_NIP OP_1 OP_EQUALVERIFY OP_OVER OP_UTXOTOKENAMOUNT OP_0 OP_NUMEQUALVERIFY OP_SWAP OP_UTXOTOKENCOMMITMENT OP_DUP OP_SIZE OP_NIP 22 OP_NUMEQUALVERIFY OP_DUP OP_1 OP_SPLIT OP_DROP OP_2 OP_EQUALVERIFY 22 OP_SPLIT OP_DROP 21 OP_SPLIT OP_NIP OP_6 OP_ROLL OP_CHECKSEQUENCEVERIFY OP_DROP OP_6 OP_PICK OP_HASH160 OP_3 OP_PICK OP_EQUALVERIFY OP_7 OP_ROLL OP_7 OP_ROLL OP_CHECKSIGVERIFY 76a914 OP_3 OP_ROLL OP_CAT 88ac OP_CAT OP_ROT 20 OP_SPLIT OP_DROP OP_0 OP_OUTPUTBYTECODE OP_ROT OP_EQUALVERIFY OP_0 OP_OUTPUTVALUE OP_4 OP_ROLL OP_2 OP_MUL OP_NUMEQUALVERIFY OP_0 OP_OUTPUTTOKENCATEGORY OP_EQUALVERIFY OP_0 OP_OUTPUTTOKENAMOUNT OP_0 OP_NUMEQUALVERIFY OP_0 OP_OUTPUTTOKENCOMMITMENT OP_6 OP_ROT OP_CAT OP_EQUAL OP_NIP OP_NIP OP_ENDIF OP_ENDIF OP_ENDIF OP_ENDIF OP_ENDIF",
+  "source": "pragma cashscript ^0.13.0;\n\n/*\n * Anonymous Rock–Paper–Scissors using one mutable CashToken NFT.\n *\n * MOVES\n * 0x00 = Rock\n * 0x01 = Paper\n * 0x02 = Scissors\n *\n * ACTIVE NFT STATES\n *\n * 0x00\n * Open challenge\n *\n * 0x01 + challengerDataHash\n * Challenge accepted\n *\n * 0x02 + challengerDataHash + creatorMove\n * Creator has revealed\n *\n * FINAL IMMUTABLE NFT RECEIPTS\n *\n * 0x03 + creatorMove + challengerMove\n * Normal game completion\n *\n * 0x04\n * Open challenge cancelled\n *\n * 0x05\n * Creator failed to reveal\n *\n * 0x06 + creatorMove\n * Challenger failed to reveal\n */\ncontract AnonymousRPS(\n    bytes20 creatorPkh,\n    bytes32 creatorCommitment,\n    int stake,\n    int acceptTimeout,\n    int revealTimeout\n) {\n    /*\n     * Challenger accepts an open challenge.\n     *\n     * Contract before:\n     * - One creator stake\n     * - Mutable NFT commitment: 0x00\n     *\n     * Contract after:\n     * - Two stakes\n     * - Mutable NFT commitment:\n     *   0x01 + challengerDataHash\n     */\n    function accept(\n        pubkey challengerPk,\n        sig challengerSig,\n        bytes32 challengerCommitment\n    ) {\n        int i = this.activeInputIndex;\n\n        require(\n            stake >= 1_000,\n            \"Stake must be at least 1000 sats\"\n        );\n\n        require(\n            tx.inputs[i].value == stake,\n            \"Incorrect creator stake\"\n        );\n\n        bytes inputCategory =\n            tx.inputs[i].tokenCategory;\n\n        // Mutable NFT categories contain:\n        // 32-byte category + 0x01 capability byte.\n        require(\n            inputCategory.length == 33,\n            \"Game requires a capable NFT\"\n        );\n\n        require(\n            inputCategory.slice(32, 33) == 0x01,\n            \"Game NFT must be mutable\"\n        );\n\n        require(\n            tx.inputs[i].tokenAmount == 0,\n            \"Game NFT cannot contain fungible tokens\"\n        );\n\n        require(\n            tx.inputs[i].nftCommitment == 0x00,\n            \"Challenge is not open\"\n        );\n\n        require(\n            checkSig(challengerSig, challengerPk),\n            \"Invalid challenger signature\"\n        );\n\n        bytes20 challengerPkh =\n            hash160(challengerPk);\n\n        require(\n            challengerPkh != creatorPkh,\n            \"Creator cannot accept own challenge\"\n        );\n\n        /*\n         * The NFT has a maximum commitment size.\n         * Therefore, store a hash of:\n         *\n         * challengerPkh + challengerCommitment\n         */\n        bytes32 challengerDataHash =\n            sha256(\n                challengerPkh +\n                challengerCommitment\n            );\n\n        // Continue the same CashScript contract.\n        require(\n            tx.outputs[0].lockingBytecode ==\n                tx.inputs[i].lockingBytecode,\n            \"Game must continue at output 0\"\n        );\n\n        // Challenger adds the matching stake.\n        require(\n            tx.outputs[0].value == stake * 2,\n            \"Challenger must match the stake\"\n        );\n\n        // Preserve the same mutable NFT.\n        require(\n            tx.outputs[0].tokenCategory ==\n                inputCategory,\n            \"Wrong game NFT\"\n        );\n\n        require(\n            tx.outputs[0].tokenAmount == 0,\n            \"Game NFT cannot contain fungible tokens\"\n        );\n\n        // OPEN -> ACCEPTED\n        require(\n            tx.outputs[0].nftCommitment ==\n                0x01 +\n                challengerDataHash,\n            \"Incorrect accepted state\"\n        );\n    }\n\n    /*\n     * The creator reveals the move and secret salt.\n     */\n    function revealCreator(\n        pubkey creatorPk,\n        sig creatorSig,\n        bytes1 creatorMove,\n        bytes32 creatorSalt\n    ) {\n        int i = this.activeInputIndex;\n\n        require(\n            tx.inputs[i].value == stake * 2,\n            \"Incorrect game pot\"\n        );\n\n        bytes inputCategory =\n            tx.inputs[i].tokenCategory;\n\n        require(\n            inputCategory.length == 33,\n            \"Game requires a capable NFT\"\n        );\n\n        require(\n            inputCategory.slice(32, 33) == 0x01,\n            \"Game NFT must be mutable\"\n        );\n\n        require(\n            tx.inputs[i].tokenAmount == 0,\n            \"Game NFT cannot contain fungible tokens\"\n        );\n\n        bytes state =\n            tx.inputs[i].nftCommitment;\n\n        /*\n         * Accepted state:\n         *\n         * 1-byte status\n         * + 32-byte challengerDataHash\n         * = 33 bytes\n         */\n        require(\n            state.length == 33,\n            \"Invalid accepted state\"\n        );\n\n        require(\n            state.slice(0, 1) == 0x01,\n            \"Challenge has not been accepted\"\n        );\n\n        bytes32 challengerDataHash =\n            unsafe_bytes32(\n                state.slice(1, 33)\n            );\n\n        require(\n            hash160(creatorPk) == creatorPkh,\n            \"Incorrect creator public key\"\n        );\n\n        require(\n            checkSig(creatorSig, creatorPk),\n            \"Invalid creator signature\"\n        );\n\n        bool validCreatorMove =\n            creatorMove == 0x00 ||\n            creatorMove == 0x01 ||\n            creatorMove == 0x02;\n\n        require(\n            validCreatorMove,\n            \"Invalid creator move\"\n        );\n\n        // Verify the creator's original hidden move.\n        require(\n            sha256(\n                creatorMove +\n                creatorSalt\n            ) == creatorCommitment,\n            \"Creator move does not match commitment\"\n        );\n\n        // Continue the same CashScript contract.\n        require(\n            tx.outputs[0].lockingBytecode ==\n                tx.inputs[i].lockingBytecode,\n            \"Game must continue at output 0\"\n        );\n\n        require(\n            tx.outputs[0].value == stake * 2,\n            \"Game pot must be preserved\"\n        );\n\n        require(\n            tx.outputs[0].tokenCategory ==\n                inputCategory,\n            \"Wrong game NFT\"\n        );\n\n        require(\n            tx.outputs[0].tokenAmount == 0,\n            \"Game NFT cannot contain fungible tokens\"\n        );\n\n        /*\n         * ACCEPTED -> CREATOR REVEALED\n         *\n         * 0x02\n         * + challengerDataHash\n         * + creatorMove\n         */\n        require(\n            tx.outputs[0].nftCommitment ==\n                0x02 +\n                challengerDataHash +\n                creatorMove,\n            \"Incorrect creator reveal state\"\n        );\n    }\n\n    /*\n     * Challenger reveals.\n     *\n     * This determines the winner and pays the pot.\n     */\n    function revealChallenger(\n        pubkey challengerPk,\n        sig challengerSig,\n        bytes1 challengerMove,\n        bytes32 challengerSalt,\n        bytes32 challengerCommitment\n    ) {\n        int i = this.activeInputIndex;\n\n        require(\n            tx.inputs[i].value == stake * 2,\n            \"Incorrect game pot\"\n        );\n\n        bytes inputCategory =\n            tx.inputs[i].tokenCategory;\n\n        require(\n            inputCategory.length == 33,\n            \"Game requires a capable NFT\"\n        );\n\n        require(\n            inputCategory.slice(32, 33) == 0x01,\n            \"Game NFT must be mutable\"\n        );\n\n        require(\n            tx.inputs[i].tokenAmount == 0,\n            \"Game NFT cannot contain fungible tokens\"\n        );\n\n        bytes state =\n            tx.inputs[i].nftCommitment;\n\n        /*\n         * Creator-revealed state:\n         *\n         * 1-byte status\n         * + 32-byte challengerDataHash\n         * + 1-byte creator move\n         * = 34 bytes\n         */\n        require(\n            state.length == 34,\n            \"Invalid creator reveal state\"\n        );\n\n        require(\n            state.slice(0, 1) == 0x02,\n            \"Creator has not revealed\"\n        );\n\n        bytes32 savedChallengerDataHash =\n            unsafe_bytes32(\n                state.slice(1, 33)\n            );\n\n        bytes1 creatorMove =\n            unsafe_bytes1(\n                state.slice(33, 34)\n            );\n\n        require(\n            checkSig(challengerSig, challengerPk),\n            \"Invalid challenger signature\"\n        );\n\n        bytes20 challengerPkh =\n            hash160(challengerPk);\n\n        /*\n         * Verify that this is the same challenger\n         * who previously accepted the match.\n         */\n        require(\n            sha256(\n                challengerPkh +\n                challengerCommitment\n            ) == savedChallengerDataHash,\n            \"Incorrect challenger\"\n        );\n\n        bool validChallengerMove =\n            challengerMove == 0x00 ||\n            challengerMove == 0x01 ||\n            challengerMove == 0x02;\n\n        require(\n            validChallengerMove,\n            \"Invalid challenger move\"\n        );\n\n        require(\n            sha256(\n                challengerMove +\n                challengerSalt\n            ) == challengerCommitment,\n            \"Challenger move does not match commitment\"\n        );\n\n        bool draw =\n            creatorMove == challengerMove;\n\n        bool creatorWins =\n            (\n                creatorMove == 0x00 &&\n                challengerMove == 0x02\n            ) ||\n            (\n                creatorMove == 0x01 &&\n                challengerMove == 0x00\n            ) ||\n            (\n                creatorMove == 0x02 &&\n                challengerMove == 0x01\n            );\n\n        bytes25 creatorLock =\n            new LockingBytecodeP2PKH(\n                creatorPkh\n            );\n\n        bytes25 challengerLock =\n            new LockingBytecodeP2PKH(\n                challengerPkh\n            );\n\n        /*\n         * Remove the 0x01 mutable capability byte.\n         * The final NFT receipt will be immutable.\n         */\n        bytes receiptCategory =\n            inputCategory.slice(0, 32);\n\n        bytes finalReceipt =\n            0x03 +\n            creatorMove +\n            challengerMove;\n\n        if (draw) {\n            /*\n             * Output 0:\n             * Creator receives original stake\n             * and final NFT receipt.\n             */\n            require(\n                tx.outputs[0].lockingBytecode ==\n                    creatorLock,\n                \"Wrong creator refund address\"\n            );\n\n            require(\n                tx.outputs[0].value == stake,\n                \"Wrong creator refund amount\"\n            );\n\n            require(\n                tx.outputs[0].tokenCategory ==\n                    receiptCategory,\n                \"Wrong receipt NFT category\"\n            );\n\n            require(\n                tx.outputs[0].tokenAmount == 0,\n                \"Receipt cannot contain fungible tokens\"\n            );\n\n            require(\n                tx.outputs[0].nftCommitment ==\n                    finalReceipt,\n                \"Wrong final receipt\"\n            );\n\n            /*\n             * Output 1:\n             * Challenger receives original stake.\n             */\n            require(\n                tx.outputs[1].lockingBytecode ==\n                    challengerLock,\n                \"Wrong challenger refund address\"\n            );\n\n            require(\n                tx.outputs[1].value == stake,\n                \"Wrong challenger refund amount\"\n            );\n        } else if (creatorWins) {\n            /*\n             * Creator receives the whole pot\n             * and the final NFT receipt.\n             */\n            require(\n                tx.outputs[0].lockingBytecode ==\n                    creatorLock,\n                \"Wrong winner\"\n            );\n\n            require(\n                tx.outputs[0].value == stake * 2,\n                \"Wrong creator payout\"\n            );\n\n            require(\n                tx.outputs[0].tokenCategory ==\n                    receiptCategory,\n                \"Wrong receipt NFT category\"\n            );\n\n            require(\n                tx.outputs[0].tokenAmount == 0,\n                \"Receipt cannot contain fungible tokens\"\n            );\n\n            require(\n                tx.outputs[0].nftCommitment ==\n                    finalReceipt,\n                \"Wrong final receipt\"\n            );\n        } else {\n            /*\n             * Challenger receives the whole pot\n             * and the final NFT receipt.\n             */\n            require(\n                tx.outputs[0].lockingBytecode ==\n                    challengerLock,\n                \"Wrong winner\"\n            );\n\n            require(\n                tx.outputs[0].value == stake * 2,\n                \"Wrong challenger payout\"\n            );\n\n            require(\n                tx.outputs[0].tokenCategory ==\n                    receiptCategory,\n                \"Wrong receipt NFT category\"\n            );\n\n            require(\n                tx.outputs[0].tokenAmount == 0,\n                \"Receipt cannot contain fungible tokens\"\n            );\n\n            require(\n                tx.outputs[0].nftCommitment ==\n                    finalReceipt,\n                \"Wrong final receipt\"\n            );\n        }\n    }\n\n    /*\n     * Nobody accepted before acceptTimeout.\n     *\n     * Creator can recover the stake.\n     */\n    function cancelOpen(\n        pubkey creatorPk,\n        sig creatorSig\n    ) {\n        int i = this.activeInputIndex;\n\n        require(\n            tx.inputs[i].value == stake,\n            \"Incorrect creator stake\"\n        );\n\n        bytes inputCategory =\n            tx.inputs[i].tokenCategory;\n\n        require(\n            inputCategory.length == 33,\n            \"Game requires a capable NFT\"\n        );\n\n        require(\n            inputCategory.slice(32, 33) == 0x01,\n            \"Game NFT must be mutable\"\n        );\n\n        require(\n            tx.inputs[i].tokenAmount == 0,\n            \"Game NFT cannot contain fungible tokens\"\n        );\n\n        require(\n            tx.inputs[i].nftCommitment == 0x00,\n            \"Challenge is no longer open\"\n        );\n\n        require(\n            this.age >= acceptTimeout,\n            \"Acceptance period has not ended\"\n        );\n\n        require(\n            hash160(creatorPk) == creatorPkh,\n            \"Incorrect creator public key\"\n        );\n\n        require(\n            checkSig(creatorSig, creatorPk),\n            \"Invalid creator signature\"\n        );\n\n        bytes25 creatorLock =\n            new LockingBytecodeP2PKH(\n                creatorPkh\n            );\n\n        bytes receiptCategory =\n            inputCategory.slice(0, 32);\n\n        require(\n            tx.outputs[0].lockingBytecode ==\n                creatorLock,\n            \"Wrong refund recipient\"\n        );\n\n        require(\n            tx.outputs[0].value == stake,\n            \"Wrong refund amount\"\n        );\n\n        require(\n            tx.outputs[0].tokenCategory ==\n                receiptCategory,\n            \"Wrong receipt NFT category\"\n        );\n\n        require(\n            tx.outputs[0].tokenAmount == 0,\n            \"Receipt cannot contain fungible tokens\"\n        );\n\n        require(\n            tx.outputs[0].nftCommitment == 0x04,\n            \"Wrong cancellation receipt\"\n        );\n    }\n\n    /*\n     * The challenger accepted, but the creator\n     * did not reveal before revealTimeout.\n     *\n     * Challenger receives the whole pot.\n     */\n    function claimIfCreatorSilent(\n        pubkey challengerPk,\n        sig challengerSig,\n        bytes32 challengerCommitment\n    ) {\n        int i = this.activeInputIndex;\n\n        require(\n            tx.inputs[i].value == stake * 2,\n            \"Incorrect game pot\"\n        );\n\n        bytes inputCategory =\n            tx.inputs[i].tokenCategory;\n\n        require(\n            inputCategory.length == 33,\n            \"Game requires a capable NFT\"\n        );\n\n        require(\n            inputCategory.slice(32, 33) == 0x01,\n            \"Game NFT must be mutable\"\n        );\n\n        require(\n            tx.inputs[i].tokenAmount == 0,\n            \"Game NFT cannot contain fungible tokens\"\n        );\n\n        bytes state =\n            tx.inputs[i].nftCommitment;\n\n        require(\n            state.length == 33,\n            \"Invalid accepted state\"\n        );\n\n        require(\n            state.slice(0, 1) == 0x01,\n            \"Creator has already revealed\"\n        );\n\n        bytes32 savedChallengerDataHash =\n            unsafe_bytes32(\n                state.slice(1, 33)\n            );\n\n        require(\n            this.age >= revealTimeout,\n            \"Creator reveal period has not ended\"\n        );\n\n        require(\n            checkSig(challengerSig, challengerPk),\n            \"Invalid challenger signature\"\n        );\n\n        bytes20 challengerPkh =\n            hash160(challengerPk);\n\n        require(\n            sha256(\n                challengerPkh +\n                challengerCommitment\n            ) == savedChallengerDataHash,\n            \"Incorrect challenger\"\n        );\n\n        bytes25 challengerLock =\n            new LockingBytecodeP2PKH(\n                challengerPkh\n            );\n\n        bytes receiptCategory =\n            inputCategory.slice(0, 32);\n\n        require(\n            tx.outputs[0].lockingBytecode ==\n                challengerLock,\n            \"Wrong timeout recipient\"\n        );\n\n        require(\n            tx.outputs[0].value == stake * 2,\n            \"Wrong timeout payout\"\n        );\n\n        require(\n            tx.outputs[0].tokenCategory ==\n                receiptCategory,\n            \"Wrong receipt NFT category\"\n        );\n\n        require(\n            tx.outputs[0].tokenAmount == 0,\n            \"Receipt cannot contain fungible tokens\"\n        );\n\n        require(\n            tx.outputs[0].nftCommitment == 0x05,\n            \"Wrong timeout receipt\"\n        );\n    }\n\n    /*\n     * Creator revealed, but challenger did not\n     * reveal before revealTimeout.\n     *\n     * Creator receives the whole pot.\n     */\n    function claimIfChallengerSilent(\n        pubkey creatorPk,\n        sig creatorSig\n    ) {\n        int i = this.activeInputIndex;\n\n        require(\n            tx.inputs[i].value == stake * 2,\n            \"Incorrect game pot\"\n        );\n\n        bytes inputCategory =\n            tx.inputs[i].tokenCategory;\n\n        require(\n            inputCategory.length == 33,\n            \"Game requires a capable NFT\"\n        );\n\n        require(\n            inputCategory.slice(32, 33) == 0x01,\n            \"Game NFT must be mutable\"\n        );\n\n        require(\n            tx.inputs[i].tokenAmount == 0,\n            \"Game NFT cannot contain fungible tokens\"\n        );\n\n        bytes state =\n            tx.inputs[i].nftCommitment;\n\n        require(\n            state.length == 34,\n            \"Invalid creator reveal state\"\n        );\n\n        require(\n            state.slice(0, 1) == 0x02,\n            \"Creator has not revealed\"\n        );\n\n        bytes1 creatorMove =\n            unsafe_bytes1(\n                state.slice(33, 34)\n            );\n\n        require(\n            this.age >= revealTimeout,\n            \"Challenger reveal period has not ended\"\n        );\n\n        require(\n            hash160(creatorPk) == creatorPkh,\n            \"Incorrect creator public key\"\n        );\n\n        require(\n            checkSig(creatorSig, creatorPk),\n            \"Invalid creator signature\"\n        );\n\n        bytes25 creatorLock =\n            new LockingBytecodeP2PKH(\n                creatorPkh\n            );\n\n        bytes receiptCategory =\n            inputCategory.slice(0, 32);\n\n        require(\n            tx.outputs[0].lockingBytecode ==\n                creatorLock,\n            \"Wrong timeout recipient\"\n        );\n\n        require(\n            tx.outputs[0].value == stake * 2,\n            \"Wrong timeout payout\"\n        );\n\n        require(\n            tx.outputs[0].tokenCategory ==\n                receiptCategory,\n            \"Wrong receipt NFT category\"\n        );\n\n        require(\n            tx.outputs[0].tokenAmount == 0,\n            \"Receipt cannot contain fungible tokens\"\n        );\n\n        require(\n            tx.outputs[0].nftCommitment ==\n                0x06 +\n                creatorMove,\n            \"Wrong timeout receipt\"\n        );\n    }\n}",
+  "fingerprint": "22c445c3d261e164465d75c812cfaf5f3528320b48e115ca201296f3110d1e93",
+  "debug": {
+    "bytecode": "5579009c63587a82012088c0547902e803a26976c655799d76ce76827701219d7601217f7501207f77518878d0009d78cf0100885a7a5a79ad597aa976557a879169537a7ea800cd537ac78800cc547a52959d00d17b8800d3009d00d2517b7e886d6d51675579519c63587a825188597a82012088c076c6567952959d76ce76827701219d7601217f7501207f77518878d0009d78cf76827701219d76517f75518801217f75517f775b79a9567a885b7a5b7aad5479010087557951879b557952879b695479547a7ea8557a8800cd537ac78800cc547a52959d00d17b8800d3009d00d2527b7e7b7e87777777675579529c63587a825188597a820120885a7a82012088c076c6577952959d76ce76827701219d7601217f7501207f77518878d0009d7ccf76827701229d76517f7552887601217f75517f777c01227f7501217f775d7a5d79ad5c7aa97655797ea8537a885579010087567951879b567952879b695579557a7ea8547a88785479875279010087557952879a5379518756790100879a9b53795287567951879a9b0376a914577a7e0288ac7e0376a914547a7e0288ac7e557a01207f7553567a7e567a7e557a6300cd54798800cc57799d00d152798800d3009d00d2788851cd53798851cc57799d6754796300cd54798800cc577952959d00d152798800d3009d00d278886700cd53798800cc577952959d00d152798800d3009d00d2788868686d6d6d6d6d51675579539c63c076c654799d76ce76827701219d7601217f7501207f77518878d0009d7ccf010088547ab2755679a9527988577a577aad0376a9147b7e0288ac7e7c01207f7500cd7b8800cc537a9d00d18800d3009d00d25487777777675579549c63587a82012088c076c6557952959d76ce76827701219d7601217f7501207f77518878d0009d7ccf76827701219d76517f75518801217f75517f77577ab275597a5979ad587aa976547a7ea87b880376a9147c7e0288ac7e7c01207f7500cd7b8800cc547a52959d00d18800d3009d00d255886d6d5167557a559dc076c6547952959d76ce76827701219d7601217f7501207f77518878d0009d7ccf76827701229d76517f75528801227f7501217f77567ab2755679a9537988577a577aad0376a914537a7e0288ac7e7b01207f7500cd7b8800cc547a52959d00d18800d3009d00d2567b7e8777776868686868",
+    "sourceMap": "55:4:154:5;;;;;58:8:58:36;;;;;60:16:60:37;63:12:63:17;;:21::26;:12:::1;62:8:65:10;68:22:68:23:0;:12::30:1;:34::39:0;;67:8:70:10:1;73:22:73:23:0;:12::38:1;78::78:25:0;:::32:1;;:36::38:0;77:8:80:10:1;83:12:83:25:0;:36::38;:12::39:1;;:32::34:0;:12::39:1;;:43::47:0;82:8:85:10:1;88:22:88:23:0;:12::36:1;:40::41:0;87:8:90:10:1;93:22:93:23:0;:12::38:1;:42::46:0;92:8:95:10:1;98:21:98:34:0;;:36::48;;97:8:100:10:1;103:20:103:32:0;;:12::33:1;106::106:25:0;:29::39;;:12:::1;;105:8:108:10;119:16:119:36:0;;118::::1;117:12:120:13;124:23:124:24:0;:12::41:1;125:26:125:27:0;;:16::44:1;123:8:127:10;131:23:131:24:0;:12::31:1;:35::40:0;;:43::44;:35:::1;130:8:133:10;137:23:137:24:0;:12::39:1;138:16:138:29:0;136:8:140:10:1;143:23:143:24:0;:12::37:1;:41::42:0;142:8:145:10:1;149:23:149:24:0;:12::39:1;150:16:150:20:0;151::151:34;150::::1;148:8:153:10;59:6:154:5;;;55:4;159::281::0;;;;;162:8:162:26;;;;;163::163:27;;;;;165:16:165:37;168:22:168:23;:12::30:1;:34::39:0;;:42::43;:34:::1;167:8:170:10;173:22:173:23:0;:12::38:1;176::176:25:0;:::32:1;;:36::38:0;175:8:178:10:1;181:12:181:25:0;:36::38;:12::39:1;;:32::34:0;:12::39:1;;:43::47:0;180:8:183:10:1;186:22:186:23:0;:12::36:1;:40::41:0;185:8:188:10:1;191:22:191:23:0;:12::38:1;201::201:17:0;:::24:1;;:28::30:0;200:8:203:10:1;206:12:206:17:0;:27::28;:12::29:1;;:33::37:0;205:8:208:10:1;212:31:212:33:0;:16::34:1;;:28::29:0;:16::34:1;;216:20:216:29:0;;:12::30:1;:34::44:0;;215:8:218:10:1;221:21:221:31:0;;:33::42;;220:8:223:10:1;226:12:226:23:0;;:27::31;:12:::1;227::227:23:0;;:27::31;:12:::1;226;228::228:23:0;;:27::31;:12:::1;226;230:8:233:10;238:16:238:27:0;;239::239;;238::::1;237:12:240:13;240:17::34:0;;236:8:242:10:1;246:23:246:24:0;:12::41:1;247:26:247:27:0;;:16::44:1;245:8:249:10;252:23:252:24:0;:12::31:1;:35::40:0;;:43::44;:35:::1;251:8:254:10;257:23:257:24:0;:12::39:1;258:16:258:29:0;256:8:260:10:1;263:23:263:24:0;:12::37:1;:41::42:0;262:8:265:10:1;275:23:275:24:0;:12::39:1;276:16:276:20:0;277::277:34;276::::1;278::278:27:0;276::::1;274:8:280:10;164:6:281:5;;;159:4;288::541::0;;;;;291:8:291:29;;;;;292::292:30;;;;;293::293:36;;;;;295:16:295:37;298:22:298:23;:12::30:1;:34::39:0;;:42::43;:34:::1;297:8:300:10;303:22:303:23:0;:12::38:1;306::306:25:0;:::32:1;;:36::38:0;305:8:308:10:1;311:12:311:25:0;:36::38;:12::39:1;;:32::34:0;:12::39:1;;:43::47:0;310:8:313:10:1;316:22:316:23:0;:12::36:1;:40::41:0;315:8:318:10:1;321:22:321:23:0;:12::38:1;332::332:17:0;:::24:1;;:28::30:0;331:8:334:10:1;337:12:337:17:0;:27::28;:12::29:1;;:33::37:0;336:8:339:10:1;343:16:343:21:0;:31::33;:16::34:1;;:28::29:0;:16::34:1;;348::348:21:0;:32::34;:16::35:1;;:28::30:0;:16::35:1;;352:21:352:34:0;;:36::48;;351:8:354:10:1;357:20:357:32:0;;:12::33:1;365:16:365:29:0;366::366:36;;365::::1;364:12:367:13;367:17::40:0;;363:8:369:10:1;372:12:372:26:0;;:30::34;:12:::1;373::373:26:0;;:30::34;:12:::1;372;374::374:26:0;;:30::34;:12:::1;372;376:8:379:10;383:16:383:30:0;;384::384;;383::::1;382:12:385:13;385:17::37:0;;381:8:387:10:1;390:12:390:23:0;:27::41;;:12:::1;394:16:394:27:0;;:31::35;:16:::1;395::395:30:0;;:34::38;:16:::1;394;398::398:27:0;;:31::35;:16:::1;399::399:30:0;;:34::38;:16:::1;398;393:12:400:13;402:16:402:27:0;;:31::35;:16:::1;403::403:30:0;;:34::38;:16:::1;402;393:12:404:13;407::409::0;408:16:408:26;;407:12:409:13:1;;;412::414::0;413:16:413:29;;412:12:414:13:1;;;421::421:25:0;;:35::37;:12::38:1;;424::424:16:0;425::425:23;;424::::1;426::426:26:0;;424::::1;428::428:16:0;;:18:476:9;435:27:435:28;:16::45:1;436:20:436:31:0;;434:12:438:14:1;441:27:441:28:0;:16::35:1;:39::44:0;;440:12:443:14:1;446:27:446:28:0;:16::43:1;447:20:447:35:0;;445:12:449:14:1;452:27:452:28:0;:16::41:1;:45::46:0;451:12:454:14:1;457:27:457:28:0;:16::43:1;458:20:458:32:0;456:12:460:14:1;467:27:467:28:0;:16::45:1;468:20:468:34:0;;466:12:470:14:1;473:27:473:28:0;:16::35:1;:39::44:0;;472:12:475:14:1;476:15:540:9:0;:19:476:30;;:32:508:9;482:27:482:28;:16::45:1;483:20:483:31:0;;481:12:485:14:1;488:27:488:28:0;:16::35:1;:39::44:0;;:47::48;:39:::1;487:12:490:14;493:27:493:28:0;:16::43:1;494:20:494:35:0;;492:12:496:14:1;499:27:499:28:0;:16::41:1;:45::46:0;498:12:501:14:1;504:27:504:28:0;:16::43:1;505:20:505:32:0;503:12:507:14:1;508:15:540:9:0;514:27:514:28;:16::45:1;515:20:515:34:0;;513:12:517:14:1;520:27:520:28:0;:16::35:1;:39::44:0;;:47::48;:39:::1;519:12:522:14;525:27:525:28:0;:16::43:1;526:20:526:35:0;;524:12:528:14:1;531:27:531:28:0;:16::41:1;:45::46:0;530:12:533:14:1;536:27:536:28:0;:16::43:1;537:20:537:32:0;535:12:539:14:1;508:15:540:9;476;294:6:541:5;;;;;;288:4;548::631::0;;;;;552:16:552:37;555:22:555:23;:12::30:1;:34::39:0;;554:8:557:10:1;560:22:560:23:0;:12::38:1;563::563:25:0;:::32:1;;:36::38:0;562:8:565:10:1;568:12:568:25:0;:36::38;:12::39:1;;:32::34:0;:12::39:1;;:43::47:0;567:8:570:10:1;573:22:573:23:0;:12::36:1;:40::41:0;572:8:575:10:1;578:22:578:23:0;:12::38:1;:42::46:0;577:8:580:10:1;583:24:583:37:0;;582:8:585:10:1;;588:20:588:29:0;;:12::30:1;:34::44:0;;587:8:590:10:1;593:21:593:31:0;;:33::42;;592:8:595:10:1;598:12:600:13:0;599:16:599:26;598:12:600:13:1;;;603::603:25:0;:35::37;:12::38:1;;606:23:606:24:0;:12::41:1;607:16:607:27:0;605:8:609:10:1;612:23:612:24:0;:12::31:1;:35::40:0;;611:8:614:10:1;617:23:617:24:0;:12::39:1;616:8:620:10;623:23:623:24:0;:12::37:1;:41::42:0;622:8:625:10:1;628:23:628:24:0;:12::39:1;:43::47:0;627:8:630:10:1;551:6:631:5;;;548:4;639::742::0;;;;;642:8:642:36;;;;;644:16:644:37;647:22:647:23;:12::30:1;:34::39:0;;:42::43;:34:::1;646:8:649:10;652:22:652:23:0;:12::38:1;655::655:25:0;:::32:1;;:36::38:0;654:8:657:10:1;660:12:660:25:0;:36::38;:12::39:1;;:32::34:0;:12::39:1;;:43::47:0;659:8:662:10:1;665:22:665:23:0;:12::36:1;:40::41:0;664:8:667:10:1;670:22:670:23:0;:12::38:1;673::673:17:0;:::24:1;;:28::30:0;672:8:675:10:1;678:12:678:17:0;:27::28;:12::29:1;;:33::37:0;677:8:680:10:1;684:31:684:33:0;:16::34:1;;:28::29:0;:16::34:1;;688:24:688:37:0;;687:8:690:10:1;;693:21:693:34:0;;:36::48;;692:8:695:10:1;698:20:698:32:0;;:12::33:1;702:16:702:29:0;703::703:36;;702::::1;701:12:704:13;704:17::40:0;700:8:706:10:1;709:12:711:13:0;710:16:710:29;709:12:711:13:1;;;714::714:25:0;:35::37;:12::38:1;;717:23:717:24:0;:12::41:1;718:16:718:30:0;716:8:720:10:1;723:23:723:24:0;:12::31:1;:35::40:0;;:43::44;:35:::1;722:8:725:10;728:23:728:24:0;:12::39:1;727:8:731:10;734:23:734:24:0;:12::37:1;:41::42:0;733:8:736:10:1;739:23:739:24:0;:12::39:1;:43::47:0;738:8:741:10:1;643:6:742:5;;;639:4;750::848::0;;;;754:16:754:37;757:22:757:23;:12::30:1;:34::39:0;;:42::43;:34:::1;756:8:759:10;762:22:762:23:0;:12::38:1;765::765:25:0;:::32:1;;:36::38:0;764:8:767:10:1;770:12:770:25:0;:36::38;:12::39:1;;:32::34:0;:12::39:1;;:43::47:0;769:8:772:10:1;775:22:775:23:0;:12::36:1;:40::41:0;774:8:777:10:1;780:22:780:23:0;:12::38:1;783::783:17:0;:::24:1;;:28::30:0;782:8:785:10:1;788:12:788:17:0;:27::28;:12::29:1;;:33::37:0;787:8:790:10:1;794:32:794:34:0;:16::35:1;;:28::30:0;:16::35:1;;798:24:798:37:0;;797:8:800:10:1;;803:20:803:29:0;;:12::30:1;:34::44:0;;802:8:805:10:1;808:21:808:31:0;;:33::42;;807:8:810:10:1;813:12:815:13:0;814:16:814:26;;813:12:815:13:1;;;818::818:25:0;:35::37;:12::38:1;;821:23:821:24:0;:12::41:1;822:16:822:27:0;820:8:824:10:1;827:23:827:24:0;:12::31:1;:35::40:0;;:43::44;:35:::1;826:8:829:10;832:23:832:24:0;:12::39:1;831:8:835:10;838:23:838:24:0;:12::37:1;:41::42:0;837:8:840:10:1;843:23:843:24:0;:12::39:1;844:16:844:20:0;845::845:27;844::::1;842:8:847:10;753:6:848:5;;36:0:849:1;;;;",
+    "logs": [],
+    "requires": [
+      {
+        "ip": 20,
+        "line": 62,
+        "message": "Stake must be at least 1000 sats"
+      },
+      {
+        "ip": 25,
+        "line": 67,
+        "message": "Incorrect creator stake"
+      },
+      {
+        "ip": 32,
+        "line": 77,
+        "message": "Game requires a capable NFT"
+      },
+      {
+        "ip": 41,
+        "line": 82,
+        "message": "Game NFT must be mutable"
+      },
+      {
+        "ip": 45,
+        "line": 87,
+        "message": "Game NFT cannot contain fungible tokens"
+      },
+      {
+        "ip": 49,
+        "line": 92,
+        "message": "Challenge is not open"
+      },
+      {
+        "ip": 54,
+        "line": 97,
+        "message": "Invalid challenger signature"
+      },
+      {
+        "ip": 63,
+        "line": 105,
+        "message": "Creator cannot accept own challenge"
+      },
+      {
+        "ip": 73,
+        "line": 123,
+        "message": "Game must continue at output 0"
+      },
+      {
+        "ip": 80,
+        "line": 130,
+        "message": "Challenger must match the stake"
+      },
+      {
+        "ip": 84,
+        "line": 136,
+        "message": "Wrong game NFT"
+      },
+      {
+        "ip": 88,
+        "line": 142,
+        "message": "Game NFT cannot contain fungible tokens"
+      },
+      {
+        "ip": 94,
+        "line": 148,
+        "message": "Incorrect accepted state"
+      },
+      {
+        "ip": 121,
+        "line": 167,
+        "message": "Incorrect game pot"
+      },
+      {
+        "ip": 128,
+        "line": 175,
+        "message": "Game requires a capable NFT"
+      },
+      {
+        "ip": 137,
+        "line": 180,
+        "message": "Game NFT must be mutable"
+      },
+      {
+        "ip": 141,
+        "line": 185,
+        "message": "Game NFT cannot contain fungible tokens"
+      },
+      {
+        "ip": 148,
+        "line": 200,
+        "message": "Invalid accepted state"
+      },
+      {
+        "ip": 154,
+        "line": 205,
+        "message": "Challenge has not been accepted"
+      },
+      {
+        "ip": 166,
+        "line": 215,
+        "message": "Incorrect creator public key"
+      },
+      {
+        "ip": 171,
+        "line": 220,
+        "message": "Invalid creator signature"
+      },
+      {
+        "ip": 186,
+        "line": 230,
+        "message": "Invalid creator move"
+      },
+      {
+        "ip": 195,
+        "line": 236,
+        "message": "Creator move does not match commitment"
+      },
+      {
+        "ip": 201,
+        "line": 245,
+        "message": "Game must continue at output 0"
+      },
+      {
+        "ip": 208,
+        "line": 251,
+        "message": "Game pot must be preserved"
+      },
+      {
+        "ip": 212,
+        "line": 256,
+        "message": "Wrong game NFT"
+      },
+      {
+        "ip": 216,
+        "line": 262,
+        "message": "Game NFT cannot contain fungible tokens"
+      },
+      {
+        "ip": 225,
+        "line": 274,
+        "message": "Incorrect creator reveal state"
+      },
+      {
+        "ip": 256,
+        "line": 297,
+        "message": "Incorrect game pot"
+      },
+      {
+        "ip": 263,
+        "line": 305,
+        "message": "Game requires a capable NFT"
+      },
+      {
+        "ip": 272,
+        "line": 310,
+        "message": "Game NFT must be mutable"
+      },
+      {
+        "ip": 276,
+        "line": 315,
+        "message": "Game NFT cannot contain fungible tokens"
+      },
+      {
+        "ip": 283,
+        "line": 331,
+        "message": "Invalid creator reveal state"
+      },
+      {
+        "ip": 289,
+        "line": 336,
+        "message": "Creator has not revealed"
+      },
+      {
+        "ip": 308,
+        "line": 351,
+        "message": "Invalid challenger signature"
+      },
+      {
+        "ip": 319,
+        "line": 363,
+        "message": "Incorrect challenger"
+      },
+      {
+        "ip": 334,
+        "line": 376,
+        "message": "Invalid challenger move"
+      },
+      {
+        "ip": 343,
+        "line": 381,
+        "message": "Challenger move does not match commitment"
+      },
+      {
+        "ip": 408,
+        "line": 434,
+        "message": "Wrong creator refund address"
+      },
+      {
+        "ip": 413,
+        "line": 440,
+        "message": "Wrong creator refund amount"
+      },
+      {
+        "ip": 418,
+        "line": 445,
+        "message": "Wrong receipt NFT category"
+      },
+      {
+        "ip": 422,
+        "line": 451,
+        "message": "Receipt cannot contain fungible tokens"
+      },
+      {
+        "ip": 426,
+        "line": 456,
+        "message": "Wrong final receipt"
+      },
+      {
+        "ip": 431,
+        "line": 466,
+        "message": "Wrong challenger refund address"
+      },
+      {
+        "ip": 436,
+        "line": 472,
+        "message": "Wrong challenger refund amount"
+      },
+      {
+        "ip": 445,
+        "line": 481,
+        "message": "Wrong winner"
+      },
+      {
+        "ip": 452,
+        "line": 487,
+        "message": "Wrong creator payout"
+      },
+      {
+        "ip": 457,
+        "line": 492,
+        "message": "Wrong receipt NFT category"
+      },
+      {
+        "ip": 461,
+        "line": 498,
+        "message": "Receipt cannot contain fungible tokens"
+      },
+      {
+        "ip": 465,
+        "line": 503,
+        "message": "Wrong final receipt"
+      },
+      {
+        "ip": 471,
+        "line": 513,
+        "message": "Wrong winner"
+      },
+      {
+        "ip": 478,
+        "line": 519,
+        "message": "Wrong challenger payout"
+      },
+      {
+        "ip": 483,
+        "line": 524,
+        "message": "Wrong receipt NFT category"
+      },
+      {
+        "ip": 487,
+        "line": 530,
+        "message": "Receipt cannot contain fungible tokens"
+      },
+      {
+        "ip": 491,
+        "line": 535,
+        "message": "Wrong final receipt"
+      },
+      {
+        "ip": 511,
+        "line": 554,
+        "message": "Incorrect creator stake"
+      },
+      {
+        "ip": 518,
+        "line": 562,
+        "message": "Game requires a capable NFT"
+      },
+      {
+        "ip": 527,
+        "line": 567,
+        "message": "Game NFT must be mutable"
+      },
+      {
+        "ip": 531,
+        "line": 572,
+        "message": "Game NFT cannot contain fungible tokens"
+      },
+      {
+        "ip": 535,
+        "line": 577,
+        "message": "Challenge is no longer open"
+      },
+      {
+        "ip": 538,
+        "line": 582,
+        "message": "Acceptance period has not ended"
+      },
+      {
+        "ip": 545,
+        "line": 587,
+        "message": "Incorrect creator public key"
+      },
+      {
+        "ip": 550,
+        "line": 592,
+        "message": "Invalid creator signature"
+      },
+      {
+        "ip": 563,
+        "line": 605,
+        "message": "Wrong refund recipient"
+      },
+      {
+        "ip": 568,
+        "line": 611,
+        "message": "Wrong refund amount"
+      },
+      {
+        "ip": 571,
+        "line": 616,
+        "message": "Wrong receipt NFT category"
+      },
+      {
+        "ip": 575,
+        "line": 622,
+        "message": "Receipt cannot contain fungible tokens"
+      },
+      {
+        "ip": 580,
+        "line": 627,
+        "message": "Wrong cancellation receipt"
+      },
+      {
+        "ip": 601,
+        "line": 646,
+        "message": "Incorrect game pot"
+      },
+      {
+        "ip": 608,
+        "line": 654,
+        "message": "Game requires a capable NFT"
+      },
+      {
+        "ip": 617,
+        "line": 659,
+        "message": "Game NFT must be mutable"
+      },
+      {
+        "ip": 621,
+        "line": 664,
+        "message": "Game NFT cannot contain fungible tokens"
+      },
+      {
+        "ip": 628,
+        "line": 672,
+        "message": "Invalid accepted state"
+      },
+      {
+        "ip": 634,
+        "line": 677,
+        "message": "Creator has already revealed"
+      },
+      {
+        "ip": 643,
+        "line": 687,
+        "message": "Creator reveal period has not ended"
+      },
+      {
+        "ip": 649,
+        "line": 692,
+        "message": "Invalid challenger signature"
+      },
+      {
+        "ip": 659,
+        "line": 700,
+        "message": "Incorrect challenger"
+      },
+      {
+        "ip": 672,
+        "line": 716,
+        "message": "Wrong timeout recipient"
+      },
+      {
+        "ip": 679,
+        "line": 722,
+        "message": "Wrong timeout payout"
+      },
+      {
+        "ip": 682,
+        "line": 727,
+        "message": "Wrong receipt NFT category"
+      },
+      {
+        "ip": 686,
+        "line": 733,
+        "message": "Receipt cannot contain fungible tokens"
+      },
+      {
+        "ip": 690,
+        "line": 738,
+        "message": "Wrong timeout receipt"
+      },
+      {
+        "ip": 706,
+        "line": 756,
+        "message": "Incorrect game pot"
+      },
+      {
+        "ip": 713,
+        "line": 764,
+        "message": "Game requires a capable NFT"
+      },
+      {
+        "ip": 722,
+        "line": 769,
+        "message": "Game NFT must be mutable"
+      },
+      {
+        "ip": 726,
+        "line": 774,
+        "message": "Game NFT cannot contain fungible tokens"
+      },
+      {
+        "ip": 733,
+        "line": 782,
+        "message": "Invalid creator reveal state"
+      },
+      {
+        "ip": 739,
+        "line": 787,
+        "message": "Creator has not revealed"
+      },
+      {
+        "ip": 748,
+        "line": 797,
+        "message": "Challenger reveal period has not ended"
+      },
+      {
+        "ip": 755,
+        "line": 802,
+        "message": "Incorrect creator public key"
+      },
+      {
+        "ip": 760,
+        "line": 807,
+        "message": "Invalid creator signature"
+      },
+      {
+        "ip": 774,
+        "line": 820,
+        "message": "Wrong timeout recipient"
+      },
+      {
+        "ip": 781,
+        "line": 826,
+        "message": "Wrong timeout payout"
+      },
+      {
+        "ip": 784,
+        "line": 831,
+        "message": "Wrong receipt NFT category"
+      },
+      {
+        "ip": 788,
+        "line": 837,
+        "message": "Receipt cannot contain fungible tokens"
+      },
+      {
+        "ip": 795,
+        "line": 842,
+        "message": "Wrong timeout receipt"
+      }
+    ],
+    "sourceTags": "5:9:pv;99:103:pv;104:108:pv;229:233:pv;234:238:pv;239:243:pv;584:588:pv"
+  },
+  "compiler": {
+    "name": "cashc",
+    "version": "0.13.1",
+    "options": {
+      "enforceFunctionParameterTypes": true,
+      "enforceLocktimeGuard": true
+    }
+  },
+  "updatedAt": "2026-07-30T06:26:02.022Z"
+}

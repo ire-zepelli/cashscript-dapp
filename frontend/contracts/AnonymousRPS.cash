@@ -1,0 +1,849 @@
+pragma cashscript ^0.13.0;
+
+/*
+ * Anonymous Rock–Paper–Scissors using one mutable CashToken NFT.
+ *
+ * MOVES
+ * 0x00 = Rock
+ * 0x01 = Paper
+ * 0x02 = Scissors
+ *
+ * ACTIVE NFT STATES
+ *
+ * 0x00
+ * Open challenge
+ *
+ * 0x01 + challengerDataHash
+ * Challenge accepted
+ *
+ * 0x02 + challengerDataHash + creatorMove
+ * Creator has revealed
+ *
+ * FINAL IMMUTABLE NFT RECEIPTS
+ *
+ * 0x03 + creatorMove + challengerMove
+ * Normal game completion
+ *
+ * 0x04
+ * Open challenge cancelled
+ *
+ * 0x05
+ * Creator failed to reveal
+ *
+ * 0x06 + creatorMove
+ * Challenger failed to reveal
+ */
+contract AnonymousRPS(
+    bytes20 creatorPkh,
+    bytes32 creatorCommitment,
+    int stake,
+    int acceptTimeout,
+    int revealTimeout
+) {
+    /*
+     * Challenger accepts an open challenge.
+     *
+     * Contract before:
+     * - One creator stake
+     * - Mutable NFT commitment: 0x00
+     *
+     * Contract after:
+     * - Two stakes
+     * - Mutable NFT commitment:
+     *   0x01 + challengerDataHash
+     */
+    function accept(
+        pubkey challengerPk,
+        sig challengerSig,
+        bytes32 challengerCommitment
+    ) {
+        int i = this.activeInputIndex;
+
+        require(
+            stake >= 1_000,
+            "Stake must be at least 1000 sats"
+        );
+
+        require(
+            tx.inputs[i].value == stake,
+            "Incorrect creator stake"
+        );
+
+        bytes inputCategory =
+            tx.inputs[i].tokenCategory;
+
+        // Mutable NFT categories contain:
+        // 32-byte category + 0x01 capability byte.
+        require(
+            inputCategory.length == 33,
+            "Game requires a capable NFT"
+        );
+
+        require(
+            inputCategory.slice(32, 33) == 0x01,
+            "Game NFT must be mutable"
+        );
+
+        require(
+            tx.inputs[i].tokenAmount == 0,
+            "Game NFT cannot contain fungible tokens"
+        );
+
+        require(
+            tx.inputs[i].nftCommitment == 0x00,
+            "Challenge is not open"
+        );
+
+        require(
+            checkSig(challengerSig, challengerPk),
+            "Invalid challenger signature"
+        );
+
+        bytes20 challengerPkh =
+            hash160(challengerPk);
+
+        require(
+            challengerPkh != creatorPkh,
+            "Creator cannot accept own challenge"
+        );
+
+        /*
+         * The NFT has a maximum commitment size.
+         * Therefore, store a hash of:
+         *
+         * challengerPkh + challengerCommitment
+         */
+        bytes32 challengerDataHash =
+            sha256(
+                challengerPkh +
+                challengerCommitment
+            );
+
+        // Continue the same CashScript contract.
+        require(
+            tx.outputs[0].lockingBytecode ==
+                tx.inputs[i].lockingBytecode,
+            "Game must continue at output 0"
+        );
+
+        // Challenger adds the matching stake.
+        require(
+            tx.outputs[0].value == stake * 2,
+            "Challenger must match the stake"
+        );
+
+        // Preserve the same mutable NFT.
+        require(
+            tx.outputs[0].tokenCategory ==
+                inputCategory,
+            "Wrong game NFT"
+        );
+
+        require(
+            tx.outputs[0].tokenAmount == 0,
+            "Game NFT cannot contain fungible tokens"
+        );
+
+        // OPEN -> ACCEPTED
+        require(
+            tx.outputs[0].nftCommitment ==
+                0x01 +
+                challengerDataHash,
+            "Incorrect accepted state"
+        );
+    }
+
+    /*
+     * The creator reveals the move and secret salt.
+     */
+    function revealCreator(
+        pubkey creatorPk,
+        sig creatorSig,
+        bytes1 creatorMove,
+        bytes32 creatorSalt
+    ) {
+        int i = this.activeInputIndex;
+
+        require(
+            tx.inputs[i].value == stake * 2,
+            "Incorrect game pot"
+        );
+
+        bytes inputCategory =
+            tx.inputs[i].tokenCategory;
+
+        require(
+            inputCategory.length == 33,
+            "Game requires a capable NFT"
+        );
+
+        require(
+            inputCategory.slice(32, 33) == 0x01,
+            "Game NFT must be mutable"
+        );
+
+        require(
+            tx.inputs[i].tokenAmount == 0,
+            "Game NFT cannot contain fungible tokens"
+        );
+
+        bytes state =
+            tx.inputs[i].nftCommitment;
+
+        /*
+         * Accepted state:
+         *
+         * 1-byte status
+         * + 32-byte challengerDataHash
+         * = 33 bytes
+         */
+        require(
+            state.length == 33,
+            "Invalid accepted state"
+        );
+
+        require(
+            state.slice(0, 1) == 0x01,
+            "Challenge has not been accepted"
+        );
+
+        bytes32 challengerDataHash =
+            unsafe_bytes32(
+                state.slice(1, 33)
+            );
+
+        require(
+            hash160(creatorPk) == creatorPkh,
+            "Incorrect creator public key"
+        );
+
+        require(
+            checkSig(creatorSig, creatorPk),
+            "Invalid creator signature"
+        );
+
+        bool validCreatorMove =
+            creatorMove == 0x00 ||
+            creatorMove == 0x01 ||
+            creatorMove == 0x02;
+
+        require(
+            validCreatorMove,
+            "Invalid creator move"
+        );
+
+        // Verify the creator's original hidden move.
+        require(
+            sha256(
+                creatorMove +
+                creatorSalt
+            ) == creatorCommitment,
+            "Creator move does not match commitment"
+        );
+
+        // Continue the same CashScript contract.
+        require(
+            tx.outputs[0].lockingBytecode ==
+                tx.inputs[i].lockingBytecode,
+            "Game must continue at output 0"
+        );
+
+        require(
+            tx.outputs[0].value == stake * 2,
+            "Game pot must be preserved"
+        );
+
+        require(
+            tx.outputs[0].tokenCategory ==
+                inputCategory,
+            "Wrong game NFT"
+        );
+
+        require(
+            tx.outputs[0].tokenAmount == 0,
+            "Game NFT cannot contain fungible tokens"
+        );
+
+        /*
+         * ACCEPTED -> CREATOR REVEALED
+         *
+         * 0x02
+         * + challengerDataHash
+         * + creatorMove
+         */
+        require(
+            tx.outputs[0].nftCommitment ==
+                0x02 +
+                challengerDataHash +
+                creatorMove,
+            "Incorrect creator reveal state"
+        );
+    }
+
+    /*
+     * Challenger reveals.
+     *
+     * This determines the winner and pays the pot.
+     */
+    function revealChallenger(
+        pubkey challengerPk,
+        sig challengerSig,
+        bytes1 challengerMove,
+        bytes32 challengerSalt,
+        bytes32 challengerCommitment
+    ) {
+        int i = this.activeInputIndex;
+
+        require(
+            tx.inputs[i].value == stake * 2,
+            "Incorrect game pot"
+        );
+
+        bytes inputCategory =
+            tx.inputs[i].tokenCategory;
+
+        require(
+            inputCategory.length == 33,
+            "Game requires a capable NFT"
+        );
+
+        require(
+            inputCategory.slice(32, 33) == 0x01,
+            "Game NFT must be mutable"
+        );
+
+        require(
+            tx.inputs[i].tokenAmount == 0,
+            "Game NFT cannot contain fungible tokens"
+        );
+
+        bytes state =
+            tx.inputs[i].nftCommitment;
+
+        /*
+         * Creator-revealed state:
+         *
+         * 1-byte status
+         * + 32-byte challengerDataHash
+         * + 1-byte creator move
+         * = 34 bytes
+         */
+        require(
+            state.length == 34,
+            "Invalid creator reveal state"
+        );
+
+        require(
+            state.slice(0, 1) == 0x02,
+            "Creator has not revealed"
+        );
+
+        bytes32 savedChallengerDataHash =
+            unsafe_bytes32(
+                state.slice(1, 33)
+            );
+
+        bytes1 creatorMove =
+            unsafe_bytes1(
+                state.slice(33, 34)
+            );
+
+        require(
+            checkSig(challengerSig, challengerPk),
+            "Invalid challenger signature"
+        );
+
+        bytes20 challengerPkh =
+            hash160(challengerPk);
+
+        /*
+         * Verify that this is the same challenger
+         * who previously accepted the match.
+         */
+        require(
+            sha256(
+                challengerPkh +
+                challengerCommitment
+            ) == savedChallengerDataHash,
+            "Incorrect challenger"
+        );
+
+        bool validChallengerMove =
+            challengerMove == 0x00 ||
+            challengerMove == 0x01 ||
+            challengerMove == 0x02;
+
+        require(
+            validChallengerMove,
+            "Invalid challenger move"
+        );
+
+        require(
+            sha256(
+                challengerMove +
+                challengerSalt
+            ) == challengerCommitment,
+            "Challenger move does not match commitment"
+        );
+
+        bool draw =
+            creatorMove == challengerMove;
+
+        bool creatorWins =
+            (
+                creatorMove == 0x00 &&
+                challengerMove == 0x02
+            ) ||
+            (
+                creatorMove == 0x01 &&
+                challengerMove == 0x00
+            ) ||
+            (
+                creatorMove == 0x02 &&
+                challengerMove == 0x01
+            );
+
+        bytes25 creatorLock =
+            new LockingBytecodeP2PKH(
+                creatorPkh
+            );
+
+        bytes25 challengerLock =
+            new LockingBytecodeP2PKH(
+                challengerPkh
+            );
+
+        /*
+         * Remove the 0x01 mutable capability byte.
+         * The final NFT receipt will be immutable.
+         */
+        bytes receiptCategory =
+            inputCategory.slice(0, 32);
+
+        bytes finalReceipt =
+            0x03 +
+            creatorMove +
+            challengerMove;
+
+        if (draw) {
+            /*
+             * Output 0:
+             * Creator receives original stake
+             * and final NFT receipt.
+             */
+            require(
+                tx.outputs[0].lockingBytecode ==
+                    creatorLock,
+                "Wrong creator refund address"
+            );
+
+            require(
+                tx.outputs[0].value == stake,
+                "Wrong creator refund amount"
+            );
+
+            require(
+                tx.outputs[0].tokenCategory ==
+                    receiptCategory,
+                "Wrong receipt NFT category"
+            );
+
+            require(
+                tx.outputs[0].tokenAmount == 0,
+                "Receipt cannot contain fungible tokens"
+            );
+
+            require(
+                tx.outputs[0].nftCommitment ==
+                    finalReceipt,
+                "Wrong final receipt"
+            );
+
+            /*
+             * Output 1:
+             * Challenger receives original stake.
+             */
+            require(
+                tx.outputs[1].lockingBytecode ==
+                    challengerLock,
+                "Wrong challenger refund address"
+            );
+
+            require(
+                tx.outputs[1].value == stake,
+                "Wrong challenger refund amount"
+            );
+        } else if (creatorWins) {
+            /*
+             * Creator receives the whole pot
+             * and the final NFT receipt.
+             */
+            require(
+                tx.outputs[0].lockingBytecode ==
+                    creatorLock,
+                "Wrong winner"
+            );
+
+            require(
+                tx.outputs[0].value == stake * 2,
+                "Wrong creator payout"
+            );
+
+            require(
+                tx.outputs[0].tokenCategory ==
+                    receiptCategory,
+                "Wrong receipt NFT category"
+            );
+
+            require(
+                tx.outputs[0].tokenAmount == 0,
+                "Receipt cannot contain fungible tokens"
+            );
+
+            require(
+                tx.outputs[0].nftCommitment ==
+                    finalReceipt,
+                "Wrong final receipt"
+            );
+        } else {
+            /*
+             * Challenger receives the whole pot
+             * and the final NFT receipt.
+             */
+            require(
+                tx.outputs[0].lockingBytecode ==
+                    challengerLock,
+                "Wrong winner"
+            );
+
+            require(
+                tx.outputs[0].value == stake * 2,
+                "Wrong challenger payout"
+            );
+
+            require(
+                tx.outputs[0].tokenCategory ==
+                    receiptCategory,
+                "Wrong receipt NFT category"
+            );
+
+            require(
+                tx.outputs[0].tokenAmount == 0,
+                "Receipt cannot contain fungible tokens"
+            );
+
+            require(
+                tx.outputs[0].nftCommitment ==
+                    finalReceipt,
+                "Wrong final receipt"
+            );
+        }
+    }
+
+    /*
+     * Nobody accepted before acceptTimeout.
+     *
+     * Creator can recover the stake.
+     */
+    function cancelOpen(
+        pubkey creatorPk,
+        sig creatorSig
+    ) {
+        int i = this.activeInputIndex;
+
+        require(
+            tx.inputs[i].value == stake,
+            "Incorrect creator stake"
+        );
+
+        bytes inputCategory =
+            tx.inputs[i].tokenCategory;
+
+        require(
+            inputCategory.length == 33,
+            "Game requires a capable NFT"
+        );
+
+        require(
+            inputCategory.slice(32, 33) == 0x01,
+            "Game NFT must be mutable"
+        );
+
+        require(
+            tx.inputs[i].tokenAmount == 0,
+            "Game NFT cannot contain fungible tokens"
+        );
+
+        require(
+            tx.inputs[i].nftCommitment == 0x00,
+            "Challenge is no longer open"
+        );
+
+        require(
+            this.age >= acceptTimeout,
+            "Acceptance period has not ended"
+        );
+
+        require(
+            hash160(creatorPk) == creatorPkh,
+            "Incorrect creator public key"
+        );
+
+        require(
+            checkSig(creatorSig, creatorPk),
+            "Invalid creator signature"
+        );
+
+        bytes25 creatorLock =
+            new LockingBytecodeP2PKH(
+                creatorPkh
+            );
+
+        bytes receiptCategory =
+            inputCategory.slice(0, 32);
+
+        require(
+            tx.outputs[0].lockingBytecode ==
+                creatorLock,
+            "Wrong refund recipient"
+        );
+
+        require(
+            tx.outputs[0].value == stake,
+            "Wrong refund amount"
+        );
+
+        require(
+            tx.outputs[0].tokenCategory ==
+                receiptCategory,
+            "Wrong receipt NFT category"
+        );
+
+        require(
+            tx.outputs[0].tokenAmount == 0,
+            "Receipt cannot contain fungible tokens"
+        );
+
+        require(
+            tx.outputs[0].nftCommitment == 0x04,
+            "Wrong cancellation receipt"
+        );
+    }
+
+    /*
+     * The challenger accepted, but the creator
+     * did not reveal before revealTimeout.
+     *
+     * Challenger receives the whole pot.
+     */
+    function claimIfCreatorSilent(
+        pubkey challengerPk,
+        sig challengerSig,
+        bytes32 challengerCommitment
+    ) {
+        int i = this.activeInputIndex;
+
+        require(
+            tx.inputs[i].value == stake * 2,
+            "Incorrect game pot"
+        );
+
+        bytes inputCategory =
+            tx.inputs[i].tokenCategory;
+
+        require(
+            inputCategory.length == 33,
+            "Game requires a capable NFT"
+        );
+
+        require(
+            inputCategory.slice(32, 33) == 0x01,
+            "Game NFT must be mutable"
+        );
+
+        require(
+            tx.inputs[i].tokenAmount == 0,
+            "Game NFT cannot contain fungible tokens"
+        );
+
+        bytes state =
+            tx.inputs[i].nftCommitment;
+
+        require(
+            state.length == 33,
+            "Invalid accepted state"
+        );
+
+        require(
+            state.slice(0, 1) == 0x01,
+            "Creator has already revealed"
+        );
+
+        bytes32 savedChallengerDataHash =
+            unsafe_bytes32(
+                state.slice(1, 33)
+            );
+
+        require(
+            this.age >= revealTimeout,
+            "Creator reveal period has not ended"
+        );
+
+        require(
+            checkSig(challengerSig, challengerPk),
+            "Invalid challenger signature"
+        );
+
+        bytes20 challengerPkh =
+            hash160(challengerPk);
+
+        require(
+            sha256(
+                challengerPkh +
+                challengerCommitment
+            ) == savedChallengerDataHash,
+            "Incorrect challenger"
+        );
+
+        bytes25 challengerLock =
+            new LockingBytecodeP2PKH(
+                challengerPkh
+            );
+
+        bytes receiptCategory =
+            inputCategory.slice(0, 32);
+
+        require(
+            tx.outputs[0].lockingBytecode ==
+                challengerLock,
+            "Wrong timeout recipient"
+        );
+
+        require(
+            tx.outputs[0].value == stake * 2,
+            "Wrong timeout payout"
+        );
+
+        require(
+            tx.outputs[0].tokenCategory ==
+                receiptCategory,
+            "Wrong receipt NFT category"
+        );
+
+        require(
+            tx.outputs[0].tokenAmount == 0,
+            "Receipt cannot contain fungible tokens"
+        );
+
+        require(
+            tx.outputs[0].nftCommitment == 0x05,
+            "Wrong timeout receipt"
+        );
+    }
+
+    /*
+     * Creator revealed, but challenger did not
+     * reveal before revealTimeout.
+     *
+     * Creator receives the whole pot.
+     */
+    function claimIfChallengerSilent(
+        pubkey creatorPk,
+        sig creatorSig
+    ) {
+        int i = this.activeInputIndex;
+
+        require(
+            tx.inputs[i].value == stake * 2,
+            "Incorrect game pot"
+        );
+
+        bytes inputCategory =
+            tx.inputs[i].tokenCategory;
+
+        require(
+            inputCategory.length == 33,
+            "Game requires a capable NFT"
+        );
+
+        require(
+            inputCategory.slice(32, 33) == 0x01,
+            "Game NFT must be mutable"
+        );
+
+        require(
+            tx.inputs[i].tokenAmount == 0,
+            "Game NFT cannot contain fungible tokens"
+        );
+
+        bytes state =
+            tx.inputs[i].nftCommitment;
+
+        require(
+            state.length == 34,
+            "Invalid creator reveal state"
+        );
+
+        require(
+            state.slice(0, 1) == 0x02,
+            "Creator has not revealed"
+        );
+
+        bytes1 creatorMove =
+            unsafe_bytes1(
+                state.slice(33, 34)
+            );
+
+        require(
+            this.age >= revealTimeout,
+            "Challenger reveal period has not ended"
+        );
+
+        require(
+            hash160(creatorPk) == creatorPkh,
+            "Incorrect creator public key"
+        );
+
+        require(
+            checkSig(creatorSig, creatorPk),
+            "Invalid creator signature"
+        );
+
+        bytes25 creatorLock =
+            new LockingBytecodeP2PKH(
+                creatorPkh
+            );
+
+        bytes receiptCategory =
+            inputCategory.slice(0, 32);
+
+        require(
+            tx.outputs[0].lockingBytecode ==
+                creatorLock,
+            "Wrong timeout recipient"
+        );
+
+        require(
+            tx.outputs[0].value == stake * 2,
+            "Wrong timeout payout"
+        );
+
+        require(
+            tx.outputs[0].tokenCategory ==
+                receiptCategory,
+            "Wrong receipt NFT category"
+        );
+
+        require(
+            tx.outputs[0].tokenAmount == 0,
+            "Receipt cannot contain fungible tokens"
+        );
+
+        require(
+            tx.outputs[0].nftCommitment ==
+                0x06 +
+                creatorMove,
+            "Wrong timeout receipt"
+        );
+    }
+}

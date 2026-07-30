@@ -1,0 +1,20 @@
+{
+  "contractName": "AnonymousRPS",
+  "address": "bchtest:pv8nea8w7dyga8j2fmpkn64zy3n7kth6hf345ch4shlrx5kwxlndcp6lq402y",
+  "tokenAddress": "bchtest:rv8nea8w7dyga8j2fmpkn64zy3n7kth6hf345ch4shlrx5kwxlndcnfrpvwn0",
+  "network": "chipnet",
+  "timestamp": "2026-07-30T07:09:07.847Z",
+  "constructorArgs": {
+    "creatorPkh": "0x9823044ff30af79ed2c20c967e5c67ec53de3336",
+    "creatorCommitment": "0x89c2306be0fed9e17501f54d25557bf5429b9d02080191bf46f5d809f74e5dcb",
+    "stake": "10000",
+    "acceptTimeout": "10",
+    "revealTimeout": "10"
+  },
+  "secretData": {
+    "creatorMove": 0,
+    "moveName": "ROCK",
+    "creatorSalt": "0xb2b924b9caa46863a97834cdbd25265cc016ac9b4eeb7a84d141f46f8b701d84",
+    "note": "KEEP THIS SALT SECRET UNTIL REVEAL PHASE!"
+  }
+}
